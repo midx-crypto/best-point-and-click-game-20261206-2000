@@ -3,7 +3,7 @@
 // buildDossier from vendor/makefun-game.ts. Standard library only, no
 // network, deterministic: two runs write the same bytes.
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -24,7 +24,6 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
 for (const name of ['game', 'screenshots']) {
